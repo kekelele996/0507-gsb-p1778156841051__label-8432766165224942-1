@@ -9,16 +9,17 @@ export default defineConfig({
     tailwindcss(),
   ],
   resolve: {
-    alias: [
-      {
-        find: '@minimalist/shared/styles',
-        replacement: path.resolve(__dirname, '../../shared/frontend/src/styles/index.css'),
-      },
-      {
-        find: '@minimalist/shared',
-        replacement: path.resolve(__dirname, '../../shared/frontend/src/index.ts'),
-      },
-    ],
+    alias: {
+      '@minimalist/shared': path.resolve(__dirname, '../../packages/shared/src'),
+    },
     dedupe: ['react', 'react-dom', 'react-router-dom', 'lucide-react'],
+  },
+  server: {
+    watch: {
+      usePolling: true,
+    },
+  },
+  optimizeDeps: {
+    include: ['@minimalist/shared'],
   },
 })
