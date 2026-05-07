@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { Layout, Home, GoodThings, DeclutterGuide } from '@minimalist/shared';
-import './App.css';
+import { Layout } from './components';
+import { Home, GoodThings, DeclutterGuide } from './pages';
+import './index.css';
 
 function App() {
   return (
@@ -16,4 +17,4 @@ function App() {
   );
 }
 
-export default App
+export default App;
